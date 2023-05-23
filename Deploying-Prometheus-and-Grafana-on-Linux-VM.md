@@ -51,8 +51,20 @@ Restart=always<br/><br/>
 [Install]
 WantedBy=multi-user.target
 EOF</code>
-* Changing directory permissions to give ownership to Prometheus user and group: `for i in rules rules.d files_sd; do sudo chown -R prometheus:prometheus /etc/prometheus/${i}; done` then `for i in rules rules.d files_sd; do sudo chmod -R 775 /etc/prometheus/${i}; done` then `sudo chown -R prometheus:prometheus /var/lib/prometheus/`
-* Reload systemd daemon and start the service: `sudo systemctl daemon-reload` then `sudo systemctl start prometheus` then `sudo systemctl enable prometheus`
+* Changing directory permissions to give ownership to Prometheus user and group: <br/>`for i in rules rules.d files_sd; do sudo chown -R prometheus:prometheus /etc/prometheus/${i}; done`  <br/>`for i in rules rules.d files_sd; do sudo chmod -R 775 /etc/prometheus/${i}; done`  <br/>`sudo chown -R prometheus:prometheus /var/lib/prometheus/`
+* Reload systemd daemon and start the service: <br/>`sudo systemctl daemon-reload`  <br/>`sudo systemctl start prometheus`  <br/>`sudo systemctl enable prometheus`
+* Check status using systemctl status prometheus command: systemctl status prometheus
+* If ufw enabled then open port 9090 on the firewall: sudo ufw allow 9090/tcp
+* Try accessing the Prometheus UI using <serverIP or Domain>:9090
+
+#### Setting up TLS on Prometheus server so that it's API and endpoint are exposed using https
+* First, we need to create the certificate following the [Prometheus guide](https://prometheus.io/docs/guides/tls-encryption/#securing-prometheus-api-and-ui-endpoints-using-tls-encryption). 
+* In the Prometheus directory /etc/prometheus created a new file: touch /etc/prometheus/web-config.yml 
+* Edit this file using the command: sudo vi /etc/prometheus/web-config.yml
+* In the vi editor, first press 'i' to change into the INSERT mode. Add the 'tls_server_config' to the file as shown in the [Guide](https://prometheus.io/docs/guides/tls-encryption/#securing-prometheus-api-and-ui-endpoints-using-tls-encryption)
+* Now we will need to edit the systemctl service for Prometheus to refer to the web-config.yml file. To edit the file use the command: `systemctl edit --full prometheus.yml`
+* Once the file is open in the editor, add/modify the ExcecStart to add the flag `--web.config.file=/etc/prometheus/web-config.yml`
+* Restart the service using `systemctl restart prometheus.service`
 
 #### Installing and Configuring Grafana 
 
