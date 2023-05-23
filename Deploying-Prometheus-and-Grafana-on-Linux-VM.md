@@ -23,6 +23,36 @@ This wiki lays out the step-by-step instructions on how to deploy and configure 
 * Move Prometheus configuration template to /etc directory: `sudo mv prometheus.yml /etc/prometheus/prometheus.yml`
 * Also move consoles and console_libraries to /etc/prometheus directory: `sudo mv consoles/ console_libraries/ /etc/prometheus/`
 #### Configuring Prometheus
+* Create or edit a configuration file for Prometheus – /etc/prometheus/prometheus.yml: `sudo vim /etc/prometheus/prometheus.yml`
+* The default prometheus.yml file already has a template set in it:
+
+![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/79e1e509-13f8-4973-8356-c29691143a30)
+#### Setting up a Service in systemd for Prometheus
+* The command to create the service: <code>sudo tee /etc/systemd/system/prometheus.service<<EOF
+[Unit]
+Description=Prometheus
+Documentation=https://prometheus.io/docs/introduction/overview/
+Wants=network-online.target
+After=network-online.target
+[Service]
+Type=simple
+User=prometheus
+Group=prometheus
+ExecReload=/bin/kill -HUP \$MAINPID
+ExecStart=/usr/local/bin/prometheus \
+  --config.file=/etc/prometheus/prometheus.yml \
+  --storage.tsdb.path=/var/lib/prometheus \
+  --web.console.templates=/etc/prometheus/consoles \
+  --web.console.libraries=/etc/prometheus/console_libraries \
+  --web.listen-address=0.0.0.0:9090 \
+  --web.external-url=<br/><br/>
+SyslogIdentifier=prometheus
+Restart=always<br/><br/>
+[Install]
+WantedBy=multi-user.target
+EOF</code>
+* Changing directory permissions to give ownership to Prometheus user and group: `for i in rules rules.d files_sd; do sudo chown -R prometheus:prometheus /etc/prometheus/${i}; done` then `for i in rules rules.d files_sd; do sudo chmod -R 775 /etc/prometheus/${i}; done` then `sudo chown -R prometheus:prometheus /var/lib/prometheus/`
+* Reload systemd daemon and start the service: `sudo systemctl daemon-reload` then `sudo systemctl start prometheus` then `sudo systemctl enable prometheus`
 
 #### Installing and Configuring Grafana 
 
