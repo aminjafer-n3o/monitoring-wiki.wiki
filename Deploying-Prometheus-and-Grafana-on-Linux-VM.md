@@ -76,6 +76,7 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
    - Install etckeeper: `sudo apt-get install etckeeper`
    - Initialize the Git repository for etckeeper: `sudo etckeeper init`
    - Configure etckeeper to use Git: `sudo etckeeper set vcs "git"`
+   - **_Important Note: Please set etckeeper, .git, and .etckeeper ownership to the current user so that there is no issue with the RSA key later on_**  
 
 2. Create a new repository on GitHub:
    - Go to the GitHub website (https://github.com) and log in to your account.
@@ -94,10 +95,10 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
 
 4. To use SSH for pushing changes from etckeeper to a GitHub remote repository, you need to set up SSH authentication and configure the Git remote repository to use the SSH URL. Here's a step-by-step guide:
 
-   - Generate SSH key pair (if not already done):
+   - [Generate SSH key pair](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) (if not already done):
      - Run the following command to generate a new SSH key pair:
-       ```bash
-       ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+       ```
+       ssh-keygen -t ed25519 -C "your_email@example.com"
        ```
        Replace `"your_email@example.com"` with your email address associated with your GitHub account.
    - Press Enter to accept the default file location (`~/.ssh/id_rsa`) and choose a passphrase if desired.
@@ -126,12 +127,7 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
        ```     
      - Etckeeper will now use SSH authentication to push changes to the GitHub remote repository.
 
-Note that etckeeper relies on the underlying Git configuration for authentication. By configuring SSH authentication and setting the Git remote URL to the SSH URL, etckeeper will automatically use SSH for pushing changes. Ensure that you have the necessary permissions and access to the GitHub repository using the SSH keypair.
 
-
-Now, whenever you make changes to the `/etc` directory and commit them using `sudo etckeeper commit`, you can use `sudo etckeeper push` to push those changes to the GitHub repository.
-
-Note: It's important to exercise caution when making changes to critical system files in the `/etc` directory. Always ensure you have proper backups and understand the implications of modifying these files.
 
 #### Installing and Configuring Grafana 
 
