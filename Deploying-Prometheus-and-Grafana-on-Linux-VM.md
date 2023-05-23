@@ -86,24 +86,48 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
 3. Configure etckeeper to use the GitHub repository:
    - On your local machine, navigate to the etckeeper configuration directory: `cd /etc/etckeeper`
    - Edit the `etckeeper.conf` file: `sudo nano etckeeper.conf`
-   - Uncomment the line that starts with `PUSH_REMOTE` and set it to the GitHub repository URL, for example:
+   - Uncomment the line that starts with `PUSH_REMOTE` and set it to the GitHub SSH repository URL, for example:
      ```
      PUSH_REMOTE="origin git@github.com:<username>/<repository>.git"
      ```
    - Save the file and exit the text editor.
 
-4. Set up SSH keys for authentication (if needed):
-   - If you haven't already, [generate an SSH key pair](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04) on your local machine using `ssh-keygen`.
-   - In the terminal enter the command: `ssh-keygen`
-   - This will output the public/private rsa key pair and also alert you if one was already existing and ask to overwrite it.
-   - There will be a prompt to give a file name, you may use 'ssh-key' as the name.
-   - There will be a prompt to enter a passphrase
-   - After providing the passphrase, the output will show you where the private and public keys are stored. 
-   - To display the contents of the public key use the command: `cat ~/.ssh/id_rsa.pub`
-   - Add the public key (`ssh-key.pub`) to your GitHub account by going to "Settings" -> "SSH and GPG keys" -> "New SSH key".
-   - Ensure that the private key (`ssh-key`) is present in the `~/.ssh` directory and has the appropriate permissions.
+4. To use SSH for pushing changes from etckeeper to a GitHub remote repository, you need to set up SSH authentication and configure the Git remote repository to use the SSH URL. Here's a step-by-step guide:
 
-5. 
+   - Generate SSH key pair (if not already done):
+     - Run the following command to generate a new SSH key pair:
+       ```bash
+       ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+       ```
+       Replace `"your_email@example.com"` with your email address associated with your GitHub account.
+   - Press Enter to accept the default file location (`~/.ssh/id_rsa`) and choose a passphrase if desired.
+
+   - Add the SSH key to your GitHub account:
+     - Copy the public key to the clipboard using the following command:
+       ```bash
+       cat ~/.ssh/id_rsa.pub
+       ```
+     - Visit the GitHub website, go to your account settings, and navigate to the SSH and GPG keys section.
+     - Click on "New SSH key" and paste the copied public key into the provided field.
+     - Give the key a descriptive title and save it.
+
+   - Configure the Git remote repository to use SSH:
+     - In the etckeeper repository directory (`/etc/.etckeeper`), run the following command to change the remote URL to the SSH URL:
+       ```bash
+       sudo git remote set-url origin git@github.com:your-username/your-repo.git
+       ```
+       Replace `your-username` with your GitHub username and `your-repo` with the name of your repository.
+
+   - Push changes to the GitHub remote repository:
+     - Make changes to the `/etc` directory as needed.
+     - Use the `etckeeper commit` command to commit the changes:
+       ```bash
+       sudo etckeeper commit "Your commit message"
+       ```     
+     - Etckeeper will now use SSH authentication to push changes to the GitHub remote repository.
+
+Note that etckeeper relies on the underlying Git configuration for authentication. By configuring SSH authentication and setting the Git remote URL to the SSH URL, etckeeper will automatically use SSH for pushing changes. Ensure that you have the necessary permissions and access to the GitHub repository using the SSH keypair.
+
 
 Now, whenever you make changes to the `/etc` directory and commit them using `sudo etckeeper commit`, you can use `sudo etckeeper push` to push those changes to the GitHub repository.
 
