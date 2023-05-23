@@ -93,9 +93,15 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
    - Save the file and exit the text editor.
 
 4. Set up SSH keys for authentication (if needed):
-   - If you haven't already, generate an SSH key pair on your local machine using `ssh-keygen`.
-   - Add the public key (`id_rsa.pub`) to your GitHub account by going to "Settings" -> "SSH and GPG keys" -> "New SSH key".
-   - Ensure that the private key (`id_rsa`) is present in the `~/.ssh` directory and has the appropriate permissions.
+   - If you haven't already, [generate an SSH key pair](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-20-04) on your local machine using `ssh-keygen`.
+   - In the terminal enter the command: `ssh-keygen`
+   - This will output the public/private rsa key pair and also alert you if one was already existing and ask to overwrite it.
+   - There will be a prompt to give a file name, you may use 'ssh-key' as the name.
+   - There will be a prompt to enter a passphrase
+   - After providing the passphrase, the output will show you where the private and public keys are stored. 
+   - To display the contents of the public key use the command: `cat ~/.ssh/id_rsa.pub`
+   - Add the public key (`ssh-key.pub`) to your GitHub account by going to "Settings" -> "SSH and GPG keys" -> "New SSH key".
+   - Ensure that the private key (`ssh-key`) is present in the `~/.ssh` directory and has the appropriate permissions.
 
 5. 
 
