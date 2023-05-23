@@ -69,6 +69,9 @@ EOF</code>
 
 #### Setting up etckeeper on the VM
 * Ubuntu has an official [etckeeper](https://ubuntu.com/server/docs/tools-etckeeper) that can be downloaded with apt.
+* Once Downloaded and installed we should disable daily auto commits by uncommenting the AVOID_DAILY_AUTOCOMMITS=1 in the configuration so that we push any commits manually by adding appropriate comments making it easier to track later on. 
+* Setup a repository on Github. Add the name of the remote repo to the 'PUSH_REMOTE' field in the config file. `PUSH_REMOTE="origin git@github.com:<username>/<repository>.git"`
+
 
 #### Installing and Configuring Grafana 
 
