@@ -57,7 +57,7 @@ EOF</code>
 * If ufw enabled then open port 9090 on the firewall: sudo ufw allow 9090/tcp
 * Try accessing the Prometheus UI using <serverIP or Domain>:9090
 
-#### Setting up TLS on Prometheus server so that it's API and endpoint are exposed using https
+#### Setting up TLS on Prometheus server so that its APIs and UI are exposed using https
 * First, we need to create the certificate following the [Prometheus guide](https://prometheus.io/docs/guides/tls-encryption/#securing-prometheus-api-and-ui-endpoints-using-tls-encryption). 
 * In the Prometheus directory /etc/prometheus created a new file: touch /etc/prometheus/web-config.yml 
 * Edit this file using the command: sudo vi /etc/prometheus/web-config.yml
@@ -68,10 +68,40 @@ EOF</code>
 * Now you should be able to access Prometheus UI on https
 
 #### Setting up etckeeper on the VM
-* Ubuntu has an official [etckeeper](https://ubuntu.com/server/docs/tools-etckeeper) that can be downloaded with apt.
-* Once Downloaded and installed we should disable daily auto commits by uncommenting the AVOID_DAILY_AUTOCOMMITS=1 in the configuration so that we push any commits manually by adding appropriate comments making it easier to track later on. 
-* Setup a repository on Github. Add the name of the remote repo to the 'PUSH_REMOTE' field in the config file. `PUSH_REMOTE="origin git@github.com:<username>/<repository>.git"`
+Ubuntu has an official [etckeeper](https://ubuntu.com/server/docs/tools-etckeeper) that can be downloaded with apt.
 
+To integrate etckeeper with GitHub so that changes made on GitHub reflect in the Linux `/etc` directory, you can follow these general steps:
+
+1. Set up a Git repository for etckeeper on your local machine:
+   - Install etckeeper: `sudo apt-get install etckeeper`
+   - Initialize the Git repository for etckeeper: `sudo etckeeper init`
+   - Configure etckeeper to use Git: `sudo etckeeper set vcs "git"`
+
+2. Create a new repository on GitHub:
+   - Go to the GitHub website (https://github.com) and log in to your account.
+   - Click on the "New" button to create a new repository.
+   - Provide a name and optional description for the repository.
+   - Choose any additional settings you require and create the repository.
+
+3. Configure etckeeper to use the GitHub repository:
+   - On your local machine, navigate to the etckeeper configuration directory: `cd /etc/etckeeper`
+   - Edit the `etckeeper.conf` file: `sudo nano etckeeper.conf`
+   - Uncomment the line that starts with `PUSH_REMOTE` and set it to the GitHub repository URL, for example:
+     ```
+     PUSH_REMOTE="origin git@github.com:<username>/<repository>.git"
+     ```
+   - Save the file and exit the text editor.
+
+4. Set up SSH keys for authentication (if needed):
+   - If you haven't already, generate an SSH key pair on your local machine using `ssh-keygen`.
+   - Add the public key (`id_rsa.pub`) to your GitHub account by going to "Settings" -> "SSH and GPG keys" -> "New SSH key".
+   - Ensure that the private key (`id_rsa`) is present in the `~/.ssh` directory and has the appropriate permissions.
+
+5. 
+
+Now, whenever you make changes to the `/etc` directory and commit them using `sudo etckeeper commit`, you can use `sudo etckeeper push` to push those changes to the GitHub repository.
+
+Note: It's important to exercise caution when making changes to critical system files in the `/etc` directory. Always ensure you have proper backups and understand the implications of modifying these files.
 
 #### Installing and Configuring Grafana 
 
