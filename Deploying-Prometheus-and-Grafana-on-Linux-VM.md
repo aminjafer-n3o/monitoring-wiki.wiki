@@ -65,6 +65,10 @@ EOF</code>
 * Now we will need to edit the systemctl service for Prometheus to refer to the web-config.yml file. To edit the file use the command: `systemctl edit --full prometheus.yml`
 * Once the file is open in the editor, add/modify the ExcecStart to add the flag `--web.config.file=/etc/prometheus/web-config.yml`
 * Restart the service using `systemctl restart prometheus.service`
+* Now you should be able to access Prometheus UI on https
+
+#### Setting up etckeeper on the VM
+* Ubuntu has an official [etckeeper](https://ubuntu.com/server/docs/tools-etckeeper) that can be downloaded with apt.
 
 #### Installing and Configuring Grafana 
 
