@@ -10,7 +10,8 @@ This wiki lays out the step-by-step instructions on how to deploy and configure 
 * Storage 30 to 50 gb
 
 #### Installing and Configuring Prometheus
-
+* Let’s start by creating the Prometheus system user and group: `sudo groupadd --system prometheus`
+* The group with ID < 1000 is a system group. Once the system group is added, create Prometheus system user and assign primary group created: `sudo useradd -s /sbin/nologin --system -g prometheus prometheus`
 
 #### Installing and Configuring Grafana 
 
