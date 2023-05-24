@@ -245,13 +245,27 @@ We will download and install Grafana using the official APT repository. The inst
 * Now we can access grafana dashboard at <serverip/domain>:3000 and the first time we can login using 'admin' for both user and password.
 
 #### Configuring Grafana to use HTTPS
-Grafana documentation has a complete [Guide](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-https/) on setting up the HTTPS.
+Grafana documentation has a complete [Guide](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-https/) on setting up the HTTPS. For configuring HTTPS on the Azure VM we require a domain. 
 
+#### Configuring Datasource and Dashboards in Grafana.
+Currently we have Prometheus metrics and Node Exporter metrics for which we can visualize in Grafana. There are many readily available dashboards for the official exporters that can be used but they may require minor modification and tweaks. 
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
+To keep the deployment simple, we will be using the example provided in the [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) official docs.
+* On our local machine, we download/clone the git repo for [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics): `git clone https://github.com/kubernetes/kube-state-metrics.git`
+* Navigate into the repository: `git clone https://github.com/kubernetes/kube-state-metrics.git`
+* We need to verify that we have added the kubernetes cluster in the kubectl context and that the current one is configured. To check which one is currently configured we use the command: `kubectl config get-contexts`
+* Now we use the standard example for deploying the Kube-state-metrics using kubectl. This will apply the yaml files under the example/standard/ directory in the cloned repo: `kubectl apply -f examples/standard/`
+* The pods and service should be created which we can verify by using the commands: 
+  ```
+  kubectl get pods
+  kubectl get svc
+  ```
+* If this is deployed on Kubernetes in Docker desktop, then the metrics endpoint for Kube state metrics will not be exposed directly on the port or IP specified on the service.yml file, rather we will need to specify an available port minikube instance on Docker. Then to access it locally we can use http://localhost:<port>/metrics.
+* On Azure Kubernetes the traffic is routes via ambassador hence we will need to work out how the endpoint will be exposed to the Linux VM. I believe we should be able to expose it on the intranet in Azure without having to expose publicly. 
 
 
 ### Setting up cadvisor on kubernetes and scraping the metrics into Prometheus
-
+* In progress.... 
 
 
