@@ -262,6 +262,8 @@ Currently we have Prometheus metrics and Node Exporter metrics for which we can 
 * On the import page specify 1860 in ID field and click load:  
   ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/15b8c445-aa11-45d4-a95d-f57825cbdb38)
 * Now confirm the name, Folder and data source. Click Import to complete the import process. 
+* Go back to the list of Dashboards and select the one we just imported. It should start displaying some metrics data on the graphs:
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/8ad14efa-2474-4b43-a8c5-b4819b62e2fa)
 
 
 
