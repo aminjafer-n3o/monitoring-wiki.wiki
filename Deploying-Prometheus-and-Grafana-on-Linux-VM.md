@@ -219,8 +219,12 @@ Next we will [install node-exporter](https://prometheus.io/docs/guides/node-expo
         labels:
           alias: server-own-metrics
   ```
+* After adding the job mentioned above, we need to restart the Prometheus service: `sudo systemctl restart prometheus.service`.
+* If we now check the Prometheus Targets under 'https://<serverIp/domain>:9090/targets' we should see the endpoint with specified job name and target url.
 
 ### Installing and Configuring Grafana 
+
+#### Downloading and setting up Grafana
 We will download and install Grafana using the official APT repository. The instructions are extracted from this [Article](https://computingforgeeks.com/how-to-install-grafana-on-ubuntu-linux-2/) 
 
 * Ensure system is updated: `sudo apt update`
@@ -239,6 +243,10 @@ We will download and install Grafana using the official APT repository. The inst
   sudo ufw allow 3000/tcp
   ```
 * Now we can access grafana dashboard at <serverip/domain>:3000 and the first time we can login using 'admin' for both user and password.
+
+#### Configuring Grafana to use HTTPS
+Grafana documentation has a complete [Guide](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-https/) on setting up the HTTPS.
+
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
 
