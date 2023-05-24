@@ -250,7 +250,8 @@ Grafana documentation has a complete [Guide](https://grafana.com/docs/grafana/la
 #### Configuring Datasource and Dashboards in Grafana.
 Currently we have Prometheus metrics and Node Exporter metrics for which we can visualize in Grafana. There are many readily available dashboards for the official exporters that can be used but they may require minor modification and tweaks. 
 * Go to connections from the Menu in the UI:   
-  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/9e1c76a1-c5cf-4fe4-b1b8-7829ecd82c11)
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/21e9d19c-876d-4683-8d21-0eb965d96ee4)
+* 
 
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
