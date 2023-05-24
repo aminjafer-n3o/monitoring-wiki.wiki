@@ -265,9 +265,8 @@ Currently we have Prometheus metrics and Node Exporter metrics for which we can 
 * Go back to the list of Dashboards and select the one we just imported. It should start displaying some metrics data on the graphs:
   ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/8ad14efa-2474-4b43-a8c5-b4819b62e2fa)
 
-
-
-
+#### Configuring Grafana to work with AzureAD Auth2.0
+The Grafana Documentation has a complete [guide for this](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/azuread/)
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
 To keep the deployment simple, we will be using the example provided in the [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) official docs.
