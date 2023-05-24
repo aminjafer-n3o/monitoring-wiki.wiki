@@ -67,6 +67,14 @@ EOF</code>
 * Restart the service using `systemctl restart prometheus.service`
 * Now you should be able to access Prometheus UI on https
 
+#### Setting up Basic Auth on Prometheus server
+* In the same web-config.yml file we need to add a 'basic_auth_user' tag. Under this tag we will specify the users: <br/>
+  ```
+  basic_auth_users:
+    <username>: <base64 encoded password>
+  ```
+* Now when we access the prometheus UI at <serverIP/DomainName>:9090 then we are prompted for a password.
+
 #### Setting up etckeeper on the VM
 Ubuntu has an official [etckeeper](https://ubuntu.com/server/docs/tools-etckeeper) that can be downloaded with apt.
 
@@ -76,9 +84,14 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
    - Install etckeeper: `sudo apt-get install etckeeper`
    - Initialize the Git repository for etckeeper: `sudo etckeeper init`
    - Configure etckeeper to use Git: `sudo etckeeper set vcs "git"`
-   - **_Important Note: Please set etckeeper, .git, and .etckeeper ownership to the current user so that there is no issue with the RSA key later on_**  
+   - **_Important Note: Please set etckeeper, .git, and .etckeeper ownership to the current user to prevent git from wrongly accessing the RSA key in root user. Now you should not use the sudo command with etckeeper_**
+   - To set the ownership use the commands: 
+     - `sudo chown -R <username>:<username> /etc/.etckeeper`
+     - `sudo chown -R <username>:<username> /etc/etckeeper`
+     - `sudo chown -R <username>:<username> /etc/.git`
+     - now you can use 'etckeeper' without sudo keyword     
 
-2. Create a new repository on GitHub:
+2. Create a new private repository on GitHub:
    - Go to the GitHub website (https://github.com) and log in to your account.
    - Click on the "New" button to create a new repository.
    - Provide a name and optional description for the repository.
@@ -86,7 +99,7 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
 
 3. Configure etckeeper to use the GitHub repository:
    - On your local machine, navigate to the etckeeper configuration directory: `cd /etc/etckeeper`
-   - Edit the `etckeeper.conf` file: `sudo nano etckeeper.conf`
+   - Edit the 'etckeeper.conf' file: `sudo nano etckeeper.conf`
    - Uncomment the line that starts with `PUSH_REMOTE` and set it to the GitHub SSH repository URL, for example:
      ```
      PUSH_REMOTE="origin git@github.com:<username>/<repository>.git"
@@ -127,13 +140,34 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
        ```     
      - Etckeeper will now use SSH authentication to push changes to the GitHub remote repository.
 
+### Scraping Prometheus own metrics and node-exporter metrics
+Here we will configure the Prometheus configuration file to scrape it's own metrics and also deploy node-exporter on the VM to get it's own metrics. 
 
+* In the prometheus.yml file ensure that the following is available:
+  ```
+  - job_name: "prometheus"
+     # metrics_path defaults to '/metrics'
+     # scheme defaults to 'http'.
+     scheme: https
+     static_configs:
+       - targets: ["localhost:9090"]
+     basic_auth:
+       username: '<username>'
+       password: '<plain text password>'
+  ```
 
-#### Installing and Configuring Grafana 
+### Installing and Configuring Grafana 
+We will download and install Grafana using the official APT repository.
 
-
-#### Setting up node-exporter on VM and scraping metrics into Prometheus
-
+* Ensure system is updated: `sudo apt update`
+* Add the Grafana APT repository:   
+  ```
+  sudo apt install -y gnupg2 curl software-properties-common
+  curl -fsSL https://packages.grafana.com/gpg.key|sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/grafana.gpg
+  ```
+* Install the APT repository: `sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"`
+* Now Install Grafana: `sudo apt -y install grafana`
+* Start The grafana service: `sudo systemctl enable --now grafana-server`
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
 
