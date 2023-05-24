@@ -171,8 +171,54 @@ Next we will [install node-exporter](https://prometheus.io/docs/guides/node-expo
   sudo mkdir /etc/node_exporter
   sudo chown node_exporter:node_exporter /etc/node_exporter
   ```
-*  
+* Extract the binary:
+  ```
+  tar -xvf node_exporter-1.0.1.linux-amd64.tar.gz
+  mv node_exporter-1.0.1.linux-amd64 node_exporter-files
+  ```
+* Install Node Exporter. Basically here we copy the files to the appropriate directories:
+  ```
+  sudo cp node_exporter-files/node_exporter /usr/bin/
+  sudo chown node_exporter:node_exporter /usr/bin/node_exporter
+  ```
+* Create a node exporter service file: `sudo vi /usr/lib/systemd/system/node_exporter.service`
+* Paste the following content into the text editor:
+  ```
+  [Unit]
+  Description=Node Exporter
+  Documentation=https://prometheus.io/docs/guides/node-exporter/
+  Wants=network-online.target
+  After=network-online.target
 
+  [Service]
+  User=node_exporter
+  Group=node_exporter
+  Type=simple
+  Restart=on-failure
+  ExecStart=/usr/bin/node_exporter \
+    --web.listen-address=:9100
+
+  [Install]
+  WantedBy=multi-user.target
+  ```
+* Set appropriate permission on the service file: `sudo chmod 664 /usr/lib/systemd/system/node_exporter.service`
+* Finally, we reload systemd and start node-exporter: 
+  ```
+  sudo systemctl daemon-reload
+  sudo systemctl start node_exporter
+  ```
+* Check the node exporter: `sudo systemctl status node_exporter`
+* Configure the service to start at boot: `sudo systemctl enable node_exporter.service`
+* Verify if the node exporter is running at `http://<node_exporter-ip>:9200/metrics`
+* Remove the temporary files `rm -rf node_exporter-1.0.1.linux-amd64.tar.gz node_exporter-files`
+* Now we need to update the Prometheus Configuration to scrape the endpoint. In the prometheus.yml configuration file we add the following under 'scrape_config': 
+  ```
+  - job_name: node-exporter-vm
+    static_configs:
+      - targets: ["<serverIP/hostname>:9100"]
+        labels:
+          alias: server-own-metrics
+  ```
 
 ### Installing and Configuring Grafana 
 We will download and install Grafana using the official APT repository. The instructions are extracted from this [Article](https://computingforgeeks.com/how-to-install-grafana-on-ubuntu-linux-2/) 
