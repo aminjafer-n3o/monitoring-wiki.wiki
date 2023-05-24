@@ -251,7 +251,20 @@ Grafana documentation has a complete [Guide](https://grafana.com/docs/grafana/la
 Currently we have Prometheus metrics and Node Exporter metrics for which we can visualize in Grafana. There are many readily available dashboards for the official exporters that can be used but they may require minor modification and tweaks. 
 * Go to connections from the Menu in the UI:   
   ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/21e9d19c-876d-4683-8d21-0eb965d96ee4)
-* 
+* Search for and then select the Prometheus Datasource:  
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/bfd67eff-4f1f-42e8-bed4-2b44a54ac84c)
+* Enter the configuration details for the DataSource like the Prometheus server domain/IP:
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/2c1c92e8-6564-4a5f-af6b-18f4cbc343f1)
+* At the bottom of the page you can test and then save the data source. 
+* Now we can add a Dashboard for node-exporter using the import functionality in dashboards:
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/64da4713-37c7-4cf1-bb74-66b069139a45)
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/c6b204cb-75a7-4ad2-8def-d347b4321f6b)
+* On the import page specify 1860 in ID field and click load:  
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/15b8c445-aa11-45d4-a95d-f57825cbdb38)
+* Now confirm the name, Folder and data source. Click Import to complete the import process. 
+
+
+
 
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
