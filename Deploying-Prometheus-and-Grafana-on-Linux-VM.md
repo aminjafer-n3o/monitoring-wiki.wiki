@@ -26,7 +26,7 @@ This wiki lays out the step-by-step instructions on how to deploy and configure 
 * Create or edit a configuration file for Prometheus – /etc/prometheus/prometheus.yml: `sudo vim /etc/prometheus/prometheus.yml`
 * The default prometheus.yml file already has a template set in it:
 
-![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/79e1e509-13f8-4973-8356-c29691143a30)
+  ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/79e1e509-13f8-4973-8356-c29691143a30)
 #### Setting up a Service in systemd for Prometheus
 * The command to create the service: <code>sudo tee /etc/systemd/system/prometheus.service<<EOF
 [Unit]
