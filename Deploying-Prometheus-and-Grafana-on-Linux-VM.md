@@ -157,7 +157,7 @@ Here we will configure the Prometheus configuration file to scrape it's own metr
   ```
 
 ### Installing and Configuring Grafana 
-We will download and install Grafana using the official APT repository.
+We will download and install Grafana using the official APT repository. The instructions are extracted from this [Article](https://computingforgeeks.com/how-to-install-grafana-on-ubuntu-linux-2/) 
 
 * Ensure system is updated: `sudo apt update`
 * Add the Grafana APT repository:   
@@ -168,6 +168,14 @@ We will download and install Grafana using the official APT repository.
 * Install the APT repository: `sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"`
 * Now Install Grafana: `sudo apt -y install grafana`
 * Start The grafana service: `sudo systemctl enable --now grafana-server`
+* Ensure that the service is running: `systemctl status grafana-server.service` 
+* If ufw is working and enabled, we need to open the port 3000 for Grafana: 
+  ```
+  sudo ufw allow ssh
+  sudo ufw allow 3000/tcp
+  ```
+* Now we can access grafana dashboard at <serverip/domain>:3000 and the first time we can login using 'admin' for both user and password.
+* 
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
 
