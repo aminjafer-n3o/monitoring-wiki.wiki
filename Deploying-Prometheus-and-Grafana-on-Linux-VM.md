@@ -143,7 +143,7 @@ To integrate etckeeper with GitHub so that changes made on GitHub reflect in the
 ### Scraping Prometheus own metrics and node-exporter metrics
 Here we will configure the Prometheus configuration file to scrape it's own metrics and also deploy node-exporter on the VM to get it's own metrics. 
 
-* In the prometheus.yml file ensure that the following is available:
+* To scrape it's own metrics, ensure that the following is available under 'scrape_configs' in the prometheus.yml file:
   ```
   - job_name: "prometheus"
      # metrics_path defaults to '/metrics'
@@ -155,6 +155,24 @@ Here we will configure the Prometheus configuration file to scrape it's own metr
        username: '<username>'
        password: '<plain text password>'
   ```
+* After adding the job mentioned above, we need to restart the Prometheus service: `sudo systemctl restart prometheus.service`
+* Now, if we check the targets in Prometheus using '<serverip/domain>:9090/targets' then we'll see Prometheus endpoint https://<serverIp/domain>:9090/metrics
+
+Next we will [install node-exporter](https://prometheus.io/docs/guides/node-exporter/) on the VM and configure Prometheus to scrape the metrics. This is a [complete guide](https://developer.couchbase.com/tutorial-node-exporter-setup) on installing and setting up a service for node-exporter.
+* download the node-exporter binaries. Check the latest version in [Prometheus Downloads](https://prometheus.io/download/) and update the command below accordingly:
+  ```
+  wget \
+  https://github.com/prometheus/node_exporter/releases/download/v1.0.1/node_exporter-1.0.1.linux-amd64.tar.gz
+  ```
+* Create user and directories for node-exporter:
+  ```
+  sudo groupadd -f node_exporter
+  sudo useradd -g node_exporter --no-create-home --shell /bin/false node_exporter
+  sudo mkdir /etc/node_exporter
+  sudo chown node_exporter:node_exporter /etc/node_exporter
+  ```
+*  
+
 
 ### Installing and Configuring Grafana 
 We will download and install Grafana using the official APT repository. The instructions are extracted from this [Article](https://computingforgeeks.com/how-to-install-grafana-on-ubuntu-linux-2/) 
@@ -175,11 +193,11 @@ We will download and install Grafana using the official APT repository. The inst
   sudo ufw allow 3000/tcp
   ```
 * Now we can access grafana dashboard at <serverip/domain>:3000 and the first time we can login using 'admin' for both user and password.
-* 
 
 ### Setting up kube-state-metrics on Kubernetes and scraping the metrics into Prometheus 
 
 
 ### Setting up cadvisor on kubernetes and scraping the metrics into Prometheus
+
 
 
