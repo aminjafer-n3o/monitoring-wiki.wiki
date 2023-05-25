@@ -282,8 +282,10 @@ To keep the deployment simple, we will be using the example provided in the [kub
 * If this is deployed on Kubernetes in Docker desktop, then the metrics endpoint for Kube state metrics will not be exposed directly on the port or IP specified on the service.yml file, rather we will need to specify an available port minikube instance on Docker. Then to access it locally we can use http://localhost:<port>/metrics.
 * On Azure Kubernetes the traffic is routes via ambassador hence we will need to work out how the endpoint will be exposed to the Linux VM. I believe we should be able to expose it on the intranet in Azure without having to expose publicly. 
 
+### Setting up prometheues Node Exporter using deamonset on Kubernetes Cluster to scrape node level metrics
+* In progress....
 
-### Setting up cadvisor on kubernetes and scraping the metrics into Prometheus
-* In progress.... 
+### Setting up cadvisor exporter on kubernetes to scrape conatiner level metrics into Prometheus
+* In progress....
 
 
