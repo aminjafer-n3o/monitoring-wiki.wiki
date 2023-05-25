@@ -285,6 +285,66 @@ To keep the deployment simple, we will be using the example provided in the [kub
 ### Setting up Prometheus Node Exporter using daemonset on Kubernetes Cluster to scrape node level metrics
 We need to deploy node exporter on all the Kubernetes nodes as a daemonset. Daemonset makes sure one instance of node-exporter is running in all the nodes. It exposes all the node metrics on port 9100 on the /metrics endpoint. We then create a service that listens on port 9100 and points to all the daemonset node exporter pods. We would be monitoring the service endpoints (Node exporter pods) from Prometheus using the endpoint job config.
 
+#### Creating the Daemonset and Service for exposing the node metrics
+
+
+  ```
+  apiVersion: apps/v1
+  kind: DaemonSet
+  metadata:
+    labels:
+      app.kubernetes.io/component: exporter
+      app.kubernetes.io/name: node-exporter
+    name: node-exporter
+    namespace: monitoring
+  spec:
+    selector:
+      matchLabels:
+        app.kubernetes.io/component: exporter
+        app.kubernetes.io/name: node-exporter
+    template:
+      metadata:
+        labels:
+          app.kubernetes.io/component: exporter
+          app.kubernetes.io/name: node-exporter
+      spec:
+        containers:
+        - args:
+          - --path.sysfs=/host/sys
+          - --path.rootfs=/host/root
+          - --no-collector.wifi
+          - --no-collector.hwmon
+          - --collector.filesystem.ignored-mount-points=^/(dev|proc|sys|var/lib/docker/.+|var/lib/kubelet/pods/.+)($|/)
+          - --collector.netclass.ignored-devices=^(veth.*)$
+          name: node-exporter
+          image: prom/node-exporter
+          ports:
+            - containerPort: 9100
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 250m
+              memory: 180Mi
+            requests:
+              cpu: 102m
+              memory: 180Mi
+          volumeMounts:
+          - mountPath: /host/sys
+            mountPropagation: HostToContainer
+            name: sys
+            readOnly: true
+          - mountPath: /host/root
+            mountPropagation: HostToContainer
+            name: root
+            readOnly: true
+        volumes:
+        - hostPath:
+            path: /sys
+          name: sys
+        - hostPath:
+            path: /
+          name: root
+  ```
 
 ### Setting up cadvisor exporter on kubernetes to scrape conatiner level metrics into Prometheus
 * In progress....
