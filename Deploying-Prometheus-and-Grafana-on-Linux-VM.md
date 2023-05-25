@@ -373,8 +373,8 @@ We need to deploy node exporter on all the Kubernetes nodes as a daemonset. Daem
 * Now we can check the service endpoints: `kubectl get endpoints -n monitoring` 
 * The 'node-exporter' endpoint will be having the IP:Port list for each node: 
   ![image](https://github.com/aminjafer-n3o/monitoring-wiki/assets/129605331/b9c6045a-f9b0-4cd0-a699-d141a43aca33)
-* If deploying on Kubernetes running on docker desktop we need to check if the metrics are exposed on the 
-* Next we need to update the Prometheus config to scrape these metrics. We might need service-discovery mechanisms in Pormetheus.
+* If deploying on Kubernetes running on docker desktop we need to check if the metrics are exposed on the localhost
+* Next, we need to update the Prometheus config to scrape these metrics. We might need service-discovery mechanisms in Prometheus.
 
 ### Setting up cadvisor exporter on Kubernetes to scrape container level metrics into Prometheus
 * In progress....
