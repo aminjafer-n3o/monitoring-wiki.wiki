@@ -287,6 +287,7 @@ We need to deploy node exporter on all the Kubernetes nodes as a daemonset. Daem
 
 #### Creating the Daemonset and Service for exposing the node metrics
 
+* We create a daemonset.yaml file that will specify the node exporter pods to deploy. This is creating it another namespace called 'monitoring':
 
   ```
   apiVersion: apps/v1
@@ -345,8 +346,33 @@ We need to deploy node exporter on all the Kubernetes nodes as a daemonset. Daem
             path: /
           name: root
   ```
+* Now deploy the daemonset using the kubectl command: `kubectl create -f daemonset.yaml`
+* Verify the daemonset deployment: `kubectl get daemonset -n monitoring`
+* Now create another file called the service.yml: 
+  ```
+  ---
+  kind: Service
+  apiVersion: v1
+  metadata:
+    name: node-exporter
+    namespace: monitoring
+    annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port:   '9100'
+  spec:
+    selector:
+        app.kubernetes.io/component: exporter
+        app.kubernetes.io/name: node-exporter
+    ports:
+    - name: node-exporter
+      protocol: TCP
+      port: 9100
+      targetPort: 9100
+  ```
+* Create the service: `kubectl create -f service.yaml`
+* Now we can check the service endpoints: `kubectl get endpoints -n monitoring` 
 
-### Setting up cadvisor exporter on kubernetes to scrape conatiner level metrics into Prometheus
+### Setting up cadvisor exporter on Kubernetes to scrape container level metrics into Prometheus
 * In progress....
 
 
