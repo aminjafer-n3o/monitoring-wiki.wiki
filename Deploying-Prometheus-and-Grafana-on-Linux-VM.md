@@ -380,7 +380,7 @@ We need to deploy node exporter on all the Kubernetes nodes as a daemonset. Daem
 #### Overview
 When setting up any monitoring stack, we always prefer to have it setup external to resources that we are monitoring. Let's say we are trying to monitor a Kubernetes cluster for tracking resource usage by the various components like Nodes, Pods, Containers etc. Here we would prefer to not install the monitoring stack of Prometheus and/or Grafana on the same cluster since if there is any issue in the cluster itself, we will potentially lose access to the monitoring tools thus leaving us in the dark. 
 The main challenge arises when we actually try to implement this approach. Prometheus in specific, is especially designed to run within the same cluster that we need to monitor since it uses Kubernetes Service Discovery to automatically get the Kubernetes objects like Nodes, and Pods and then scrapes the metrics from them. When trying to retrieve metrics from outside the cluster, we do not have a reliable way as also discussed in detail [here](https://github.com/prometheus/prometheus/issues/4633). This would require us to setup a proxy that the Prometheus external installation would be scraping and internally the proxy would then redirect the request to other resources within the cluster.
-There are two other ways to reliably monitor a Kubernetes cluster: Prometheus Federation, and Prometheus Remote Write.
+There are two other ways to reliably monitor a Kubernetes cluster: Prometheus Federation, and Prometheus Remote Write. Remote Write is arguably the better approach for certain reasons. 
 
 ### Setting up cadvisor exporter on Kubernetes to scrape container level metrics into Prometheus
 * 
