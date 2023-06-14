@@ -62,7 +62,7 @@ EOF</code>
 * In the Prometheus directory /etc/prometheus created a new file: touch /etc/prometheus/web-config.yml 
 * Edit this file using the command: sudo vi /etc/prometheus/web-config.yml
 * In the vi editor, first press 'i' to change into the INSERT mode. Add the 'tls_server_config' to the file as shown in the [Guide](https://prometheus.io/docs/guides/tls-encryption/#securing-prometheus-api-and-ui-endpoints-using-tls-encryption)
-* Now we will need to edit the systemctl service for Prometheus to refer to the web-config.yml file. To edit the file use the command: `systemctl edit --full prometheus.yml`
+* Now we will need to edit the systemctl service for Prometheus to refer to the web-config.yml file. To edit the file use the command: `sudo systemctl edit --full prometheus.service`
 * Once the file is open in the editor, add/modify the ExcecStart to add the flag `--web.config.file=/etc/prometheus/web-config.yml`
 * Restart the service using `systemctl restart prometheus.service`
 * Now you should be able to access Prometheus UI on https
