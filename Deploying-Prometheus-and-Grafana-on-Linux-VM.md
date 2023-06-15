@@ -386,6 +386,9 @@ There are two other ways to reliably monitor a Kubernetes cluster: Prometheus Fe
 ### Using the Kube-Prometheus stack to deploy Prometheus on the Kubernetes cluster
 * Modification of the manifest files
 * Configuring remote write on the Central Prometheus
+* To configure remote write on K8s Prometheus we need to take into account the basic auth that is enabled on the central Prometheus. 
+* Use the [secrets](https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-config-file/) option in kubernetes to store the username and password. 
+* In the manifests folder of the kube-prometheus stack, we need to edit the prometheus-prometheus.yml file. 
 * Configuring remote write on the K8s Prometheus instance
 * Get the K8s Prometheus to write to the Central Prometheus instance. 
 * https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/other-methods/prometheus/remote_write_operator/#create-a-kubernetes-secret-to-store-grafana-cloud-credentials
