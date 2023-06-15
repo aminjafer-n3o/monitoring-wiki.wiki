@@ -392,5 +392,6 @@ There are two other ways to reliably monitor a Kubernetes cluster: Prometheus Fe
 * Configuring remote write on the K8s Prometheus instance
 * Get the K8s Prometheus to write to the Central Prometheus instance. 
 * https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/other-methods/prometheus/remote_write_operator/#create-a-kubernetes-secret-to-store-grafana-cloud-credentials
+* To actually access a resource outside the cluster we usually use [externalname service](https://www.ithands-on.com/2021/06/kubernetes-101-externalname-service.html)
 
 
