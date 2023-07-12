@@ -394,5 +394,6 @@ There are two other ways to reliably monitor a Kubernetes cluster: Prometheus Fe
 * https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/other-methods/prometheus/remote_write_operator/#create-a-kubernetes-secret-to-store-grafana-cloud-credentials
 * To actually access a resource outside the cluster we usually use [externalname service](https://www.ithands-on.com/2021/06/kubernetes-101-externalname-service.html)
 * [Deploying ftp on ubuntu](https://www.hostinger.com/tutorials/how-to-setup-ftp-server-on-ubuntu-vps/#:~:text=To%20start%2C%20launch%20FileZilla%20and,the%20Ubuntu%20FTP%20server%20details.&text=Once%20ready%2C%20click%20Connect%2C%20and,After%20that%2C%20hit%20OK.)
+* https://github.com/n3oltd/devops/issues/21
 
 
